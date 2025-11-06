@@ -3,22 +3,39 @@ using TasksManagement.Domain.Models;
 
 namespace TasksManagement.Domain.Services;
 
-public class TasksService : ITasksService
+public class TasksService(ITaskRepository taskRepository) : ITasksService
 {
-    //TODO: implement TasksService
+    private ITaskRepository _taskRepository = taskRepository;
 
     public Task<Result<ManagedTask>> Create(ManagedTask task)
     {
-        throw new NotImplementedException();
+       var validationResult = ValidateTask(task);
+       if (validationResult.ErrorCode != ErrorCode.Success)
+            return Task.FromResult(Result<ManagedTask>.Failure(validationResult.ErrorDescription, validationResult.ErrorCode));
+        return  _taskRepository.Create(task);        
     }
 
     public Task<Result<List<ManagedTask>>> Get(ManagedTaskStatus status)
     {
-        throw new NotImplementedException();
+        return  _taskRepository.Get(status);
     }
 
     public Task<Result<ManagedTask>> GetById(int id)
     {
-        throw new NotImplementedException();
+       return _taskRepository.GetById(id);
+    }
+
+    private Result<bool> ValidateTask(ManagedTask task)
+    {
+        if (task == null)
+            return Result<bool>.Failure("Task cannot be null.", ErrorCode.BadRequest);
+
+        if (string.IsNullOrWhiteSpace(task.Title))
+            return Result<bool>.Failure("Task title is required.", ErrorCode.BadRequest);
+
+        if (task.CompletedAt != default(DateTime) && task.CompletedAt < DateTime.UtcNow)
+            return Result<bool>.Failure("Due date cannot be in the past.", ErrorCode.BadRequest);
+            
+         return Result<bool>.Success(true);    
     }
 }

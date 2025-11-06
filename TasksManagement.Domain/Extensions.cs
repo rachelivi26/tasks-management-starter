@@ -6,8 +6,7 @@ public static class Extensions
 {
     public static IServiceCollection AddServices(this IServiceCollection service)
     {
-        //TODO: Add services to DI container
-
+        service.AddScoped<ITasksService,TasksService>();
         return service;
     }
 }

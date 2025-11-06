@@ -5,7 +5,7 @@ Accept: application/json
 
 ###
 
-GET {{TasksManagement.Web_HostAddress}}/api/v1/tasks/1
+GET {{TasksManagement.Web_HostAddress}}/api/v1/tasks/2
 Accept: application/json
 
 ###
@@ -15,11 +15,11 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "id": 0,
+  "id":2,
   "title": "test",
-  "description": "test task",
-  "priority": 1,
-  "status": 1,
-  "createdAt": "2024-12-05T10:17:00.533Z",
-  "completedAt": "2024-12-05T10:17:00.533Z"
+  "title": "Wt dumentation",
+  "description": "Finish  guide for project",
+     "status": 1,
+    "priority": 2,
+  "dueDate": "2025-12-01T10:00:00Z"
 }
